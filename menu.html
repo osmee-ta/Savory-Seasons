@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Savory Seasons</title>
+    <style>
+        /* ========== Global Styles ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', Arial, Helvetica, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fff;
+            color: #333;
+        }
+
+        /* ========== Header / Navbar ========== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: linear-gradient(90deg, #ff7f50, #ff9500);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .header:hover {
+            background: linear-gradient(90deg, #ff6f3f, #ffab3f);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            left: 0;
+            bottom: 0;
+            background-color: #fff;
+            transition: width 0.3s;
+        }
+
+        .nav-links li a:hover::after,
+        .nav-links li a.active::after {
+            width: 100%;
+        }
+
+        /* ========== Menu Section ========== */
+        .menu-section {
+            padding: 60px 20px;
+            background: #fff8f5;
+            text-align: center;
+        }
+
+        .menu-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #ff7f50;
+            letter-spacing: 1px;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        /* Menu Grid */
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        /* Menu Card */
+        .menu-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+        }
+
+        .menu-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .menu-card h3 {
+            font-size: 1.5rem;
+            margin: 15px 0 10px;
+            color: #ff7f50;
+        }
+
+        .menu-card p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 10px;
+            padding: 0 15px;
+        }
+
+        .menu-card .price {
+            display: block;
+            font-weight: bold;
+            color: #ff9500;
+            margin-bottom: 15px;
+        }
+
+        /* Fade In Animation */
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* ========== Footer ========== */
+        .footer {
+            background: linear-gradient(90deg, #ff7f50, #ff9500);
+            color: #fff;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            letter-spacing: 0.5px;
+            transition: background 0.3s ease-in-out;
+        }
+
+        .footer:hover {
+            background: linear-gradient(90deg, #ff6f3f, #ffab3f);
+        }
+
+        /* Responsive Adjustments */
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <div class="logo">Savory Seasons</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html" class="active">Menu</a></li>
+            <li><a href="reservation.html">Reservation</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </header>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <h2>Our Delicious Menu</h2>
+        <div class="menu-container">
+            <div class="menu-card">
+                <img src="images/chicken biryani.jpg" alt="Chicken Biryani">
+                <h3>Chicken Biryani</h3>
+                <p>Fragrant basmati rice layered with spiced chicken.</p>
+                <span class="price">₹250</span>
+            </div>
+            <div class="menu-card">
+                <img src="images/paneer butter masala.jpg" alt="Paneer Butter Masala">
+                <h3>Paneer Butter Masala</h3>
+                <p>Creamy tomato gravy with soft paneer cubes.</p>
+                <span class="price">₹120</span>
+            </div>
+            <div class="menu-card">
+                <img src="images/garlic  naan.jpg" alt="Garlic Naan">
+                <h3>Garlic Naan</h3>
+                <p>Freshly baked naan with garlic and butter.</p>
+                <span class="price">₹30</span>
+            </div>
+            <div class="menu-card">
+                <img src="images/dal makhni.jpg" alt="Dal Makhani">
+                <h3>Dal Makhani</h3>
+                <p>Slow-cooked black lentils with butter and spices.</p>
+                <span class="price">₹100</span>
+            </div>
+            <div class="menu-card">
+                <img src="images/Veg Paneer Pulao.jpg" alt="Veg Pulao">
+                <h3>Veg Pulao</h3>
+<p>Aromatic basmati rice cooked with fresh vegetables and soft paneer cubes, lightly spiced for flavor.</p>
+                <span class="price">₹160</span>
+            </div>
+            <div class="menu-card">
+                <img src="images/chicken tikka.jpg" alt="Chicken Tikka">
+                <h3>Chicken Tikka</h3>
+                <p>Grilled chicken marinated in traditional spices.</p>
+                <span class="price">₹220</span>
+            </div>
+            <div class="menu-card">
+                <img src="images/paneer tikka.jpg" alt="Fish Curry">
+                <h3>Paneer Tikka</h3>
+                <p>Grilled Paneer marinated in traditional spices.</p>
+                <span class="price">₹200</span>
+            </div>
+            <div class="menu-card">
+                <img src="images/veg soup.jpg" alt="Lemon Coriander Veg Soup">
+                <h3>Lemon Coriandor Verg Soup</h3>
+<p>Refreshing and tangy soup made with fresh lemon juice, coriander, and subtle spices.</p>
+                <span class="price">₹120</span>
+            </div>
+            <div class="menu-card">
+                <img src="images/tandoori chicken.jpg" alt="Mutton Korma">
+                <h3>Tandoori Chicken</h3>
+                <p>Spicy and smoky Tandoori Chicken cooked to perfection.</p>
+                <span class="price">₹350</span>
+            </div>
+            <div class="menu-card">
+                <img src="images/gulaab jamun.jpg" alt="Gulab Jamun">
+                <h3>Gulab Jamun</h3>
+                <p>Soft and sweet dessert soaked in sugar syrup.</p>
+                <span class="price">₹20</span>
+            </div>
+             <div class="menu-card">
+                <img src="images/paw bhaji.jpg" alt="Veg Soup">
+                <h3>Pav Bhaji</h3>
+<p>Spiced mashed vegetables served with buttered pav, a popular Mumbai street food.</p>
+                <span class="price">₹90</span>
+            </div>
+            <div class="menu-card">
+                <img src="images/dosa.jpg" alt="Mutton Korma">
+                <h3>Dosa</h3>
+<p>Thin and crispy South Indian pancake served with coconut chutney and sambar.</p>
+                <span class="price">₹90</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        &copy; 2025 Savory Seasons. All rights reserved.
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation | Savory Seasons</title>
+    <style>
+        /* ========== Global Styles ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', Arial, Helvetica, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fff;
+            color: #333;
+        }
+
+        /* ========== Header / Navbar ========== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: linear-gradient(90deg, #ff7f50, #ff9500);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .header:hover {
+            background: linear-gradient(90deg, #ff6f3f, #ffab3f);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            left: 0;
+            bottom: 0;
+            background-color: #fff;
+            transition: width 0.3s;
+        }
+
+        .nav-links li a:hover::after,
+        .nav-links li a.active::after {
+            width: 100%;
+        }
+
+        /* ========== Hero Section ========== */
+        .hero {
+            position: relative;
+            height: 50vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(255,255,255,0.05)),
+                        url('images/seats.jpg') center/cover no-repeat;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        /* ========== Reservation Form ========== */
+        .reservation-section {
+            padding: 60px 20px;
+            background: #fff8f5;
+            text-align: center;
+        }
+
+        .reservation-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #ff7f50;
+            letter-spacing: 1px;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        .reservation-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .reservation-form input,
+        .reservation-form select,
+        .reservation-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .reservation-form input:focus,
+        .reservation-form select:focus,
+        .reservation-form textarea:focus {
+            border-color: #ff7f50;
+            box-shadow: 0 0 10px rgba(255,127,80,0.3);
+            outline: none;
+        }
+
+        .reservation-form button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #ff7f50, #ff9500);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reservation-form button:hover {
+            background: linear-gradient(90deg, #ff6f3f, #ffab3f);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,127,80,0.4);
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Success Popup */
+        .popup { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 2000; }
+        .popup-content { background: #fff; padding: 30px 40px; border-radius: 15px; text-align: center; box-shadow: 0 6px 25px rgba(0,0,0,0.25); max-width: 400px; }
+        .popup-content h3 { color: #ff7f50; margin-bottom: 15px; }
+        .popup-content p { margin-bottom: 20px; }
+        .popup-content button { padding: 10px 25px; border-radius: 50px; border: none; background: linear-gradient(90deg, #ff7f50, #ff9500); color: #fff; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .popup-content button:hover { background: linear-gradient(90deg, #ff6f3f, #ffab3f); }
+
+        /* ========== Footer ========== */
+        .footer {
+            background: linear-gradient(90deg, #ff7f50, #ff9500);
+            color: #fff;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            letter-spacing: 0.5px;
+            transition: background 0.3s ease-in-out;
+        }
+
+        .footer:hover {
+            background: linear-gradient(90deg, #ff6f3f, #ffab3f);
+        }
+
+        /* Responsive Adjustments */
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <div class="logo">Savory Seasons</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="reservation.html" class="active">Reservation</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Reserve Your Table</h1>
+    </section>
+
+    <!-- Reservation Form Section -->
+    <section class="reservation-section">
+        <h2>Book a Table</h2>
+        <form class="reservation-form">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <select required>
+                <option value="">Select Number of Guests</option>
+                <option value="1">1 Person</option>
+                <option value="2">2 People</option>
+                <option value="3">3 People</option>
+                <option value="4">4 People</option>
+                <option value="5">5+ People</option>
+            </select>
+            <input type="time" required>
+            <input type="date" required>
+            <textarea rows="4" placeholder="Special Requests"></textarea>
+            <button type="submit">Reserve Now</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        &copy; 2025 Savory Seasons. All rights reserved.
+    </footer>
+
+     <script>
+        // Handle Form Submission
+        const form = document.getElementById('reservationForm');
+        const popup = document.getElementById('successPopup');
+
+        form.addEventListener('submit', function(e){
+            e.preventDefault(); // Prevent actual form submission
+            popup.style.display = 'flex';
+            form.reset(); // Optional: reset form fields
+        });
+
+        function closePopup() {
+            popup.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
